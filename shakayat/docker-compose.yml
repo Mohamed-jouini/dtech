@@ -4,7 +4,7 @@ services:
     container_name: shakayat
     restart: unless-stopped
     ports:
-      - "127.0.0.1:5011:5011"
+      - "127.0.0.1:5015:5011"   # 5011 est pris par quizscan sur le serveur
     volumes:
       - shakayat-data:/data
     environment:

@@ -1,0 +1,144 @@
+avocat.d-technology.tn, 192.168.5.102 {
+    tls internal
+    handle /fiche-client* {
+        uri strip_prefix /fiche-client
+        reverse_proxy localhost:5000 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /agenda-jalsat* {
+        uri strip_prefix /agenda-jalsat
+        reverse_proxy localhost:5001 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /huissiers* {
+        uri strip_prefix /huissiers
+        reverse_proxy localhost:5002 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /taches-huissiers* {
+        uri strip_prefix /taches-huissiers
+        reverse_proxy localhost:5003 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /archive* {
+        uri strip_prefix /archive
+        reverse_proxy localhost:5004 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /tawer-qadaya* {
+        uri strip_prefix /tawer-qadaya
+        reverse_proxy localhost:5005 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /maktaba-qanouniya* {
+        uri strip_prefix /maktaba-qanouniya
+        reverse_proxy localhost:5006 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /facturation* {
+        uri strip_prefix /facturation
+        reverse_proxy localhost:5007 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /mes-taches* {
+        uri strip_prefix /mes-taches
+        reverse_proxy localhost:5008 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    # AJOUT : المعطيات الشخصية
+    handle /clients-perso* {
+        uri strip_prefix /clients-perso
+        reverse_proxy localhost:5009 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /audit* {
+        uri strip_prefix /audit
+        reverse_proxy localhost:5010 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle /quizscan* {
+        uri strip_prefix /quizscan
+        reverse_proxy localhost:5011 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    # AJOUT : الشكايات (port hôte 5015, car 5011 est utilisé par quizscan)
+    handle /shakayat* {
+        uri strip_prefix /shakayat
+        reverse_proxy localhost:5015 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+
+#    handle /esthetique* {
+#    reverse_proxy localhost:5012 {
+#        header_up X-Real-IP {remote_host}
+#    }
+#}
+    handle /home* {
+        uri strip_prefix /home
+        @not_authed {
+            not header Cookie *nc_*
+            not header Cookie *oc_*
+        }
+        redir @not_authed /login 302
+        root * /srv/dashboard
+        file_server
+    }
+    handle {
+        reverse_proxy localhost:8080 {
+            header_up Host {host}
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    redir /.well-known/carddav /remote.php/dav 301
+    redir /.well-known/caldav  /remote.php/dav 301
+    header {
+        Strict-Transport-Security "max-age=15552000;"
+    }
+    encode gzip
+}
+esthetique.d-technology.tn {
+    tls internal
+    reverse_proxy localhost:5012 {
+        header_up X-Real-IP {remote_host}
+    }
+    header {
+        Strict-Transport-Security "max-age=15552000;"
+    }
+    encode gzip
+}
+http://task.d-technology.tn {
+    reverse_proxy localhost:3000
+}
+call.medtour.com.tn {
+    tls internal
+    reverse_proxy localhost:5013 {
+        header_up X-Real-IP {remote_host}
+    }
+    header {
+        Strict-Transport-Security "max-age=15552000;"
+    }
+    encode gzip
+}
+multivan.d-technology.tn {
+    tls internal
+    reverse_proxy localhost:5014 {
+        header_up X-Real-IP {remote_host}
+    }
+    header {
+        Strict-Transport-Security "max-age=15552000;"
+    }
+    encode gzip
+}

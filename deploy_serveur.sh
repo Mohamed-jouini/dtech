@@ -1,12 +1,12 @@
 #!/bin/bash
-# Mise a jour de /home/dtech avec maj-dtech.tar.gz (28 fichiers : gabarits mobile + corrections).
-# Usage (sur le serveur) :  cd /home/dtech && bash deploy_serveur.sh
+# Mise a jour de /opt/apps/dtech avec maj-dtech.tar.gz (28 fichiers : gabarits mobile + corrections).
+# Usage (sur le serveur) :  cd /opt/apps/dtech && bash deploy_serveur.sh
 set -e
-cd /home/dtech
+cd /opt/apps/dtech
 
 APPS="agenda-jalsat archive-app audit-app clients-perso facturation-app fiche-client-app huissiers-app maktaba-qanouniya shakayat taches-huissiers tasks-app tawer-qadaya"
 
-[ -f maj-dtech.tar.gz ] || { echo "maj-dtech.tar.gz introuvable dans /home/dtech"; exit 1; }
+[ -f maj-dtech.tar.gz ] || { echo "maj-dtech.tar.gz introuvable dans /opt/apps/dtech"; exit 1; }
 
 # 1) Sauvegarde du code actuel (les donnees sont dans les volumes Docker : non touchees)
 SAUV="backup-avant-maj-$(date +%F_%H%M).tar.gz"
