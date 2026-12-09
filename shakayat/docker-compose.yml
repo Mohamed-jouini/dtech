@@ -10,7 +10,7 @@ services:
     environment:
       - DB_PATH=/data/shakayat.db
       - UPLOAD_FOLDER=/data/uploads
-      - NEXTCLOUD_URL=http://cabinet.mwj-lawyers.com
+      - NEXTCLOUD_URL=https://avocat.d-technology.tn
       - BASE_PATH=/shakayat
       - PORT=5011
     networks:

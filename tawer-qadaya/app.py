@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 طور القضايا — Application de gestion des dossiers judiciaires
-Flask + SQLite — cabinet.mwj-lawyers.com
+Flask + SQLite — avocat.d-technology.tn
 """
 from flask import Flask, render_template, request, redirect, jsonify, flash
 import sqlite3, json, os
@@ -22,7 +22,7 @@ app.secret_key = os.environ.get('SECRET_KEY', 'tawer-qadaya-secret-2024')
 DB_PATH         = os.environ.get('DB_PATH', '/data/qadaya.db')
 CLIENTS_DB_PATH = os.environ.get('CLIENTS_DB_PATH', '')
 BASE_PATH       = os.environ.get('BASE_PATH', '')
-NEXTCLOUD_URL   = os.environ.get('NEXTCLOUD_URL', 'http://cabinet.mwj-lawyers.com')
+NEXTCLOUD_URL   = os.environ.get('NEXTCLOUD_URL', 'https://avocat.d-technology.tn')
 
 TOURS = {'جارية': 'jariya', 'تصريح بالحكم': 'tasrih', 'محكوم فيها': 'mahkum'}
 TOURS_LIST = list(TOURS.keys())

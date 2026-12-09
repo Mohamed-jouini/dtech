@@ -12,7 +12,7 @@ services:
       - AUDIT_URL=http://audit-app:5010/api/log
       - DB_PATH=/data/clients.db
       - JALSAT_DB_PATH=/jalsat-data/jalsat.db
-      - NEXTCLOUD_URL=http://cabinet.mwj-lawyers.com
+      - NEXTCLOUD_URL=https://avocat.d-technology.tn
       - BASE_PATH=/fiche-client
       - AGENDA_BASE=/agenda-jalsat
     networks:

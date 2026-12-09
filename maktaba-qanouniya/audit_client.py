@@ -16,7 +16,7 @@ except ImportError:
 # URL lue à chaque appel pour capturer les env vars tardives
 def _get_audit_url():
     return os.environ.get('AUDIT_URL', 'http://audit-app:5010/api/log')
-NEXTCLOUD_URL = os.environ.get('NEXTCLOUD_URL', 'http://cabinet.mwj-lawyers.com')
+NEXTCLOUD_URL = os.environ.get('NEXTCLOUD_URL', 'https://avocat.d-technology.tn')
 
 # Cache utilisateurs Nextcloud : {cookie_hash: (username, display, timestamp)}
 _user_cache = {}

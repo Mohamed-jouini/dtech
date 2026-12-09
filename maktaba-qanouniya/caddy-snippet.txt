@@ -1,4 +1,4 @@
-# À ajouter dans ton Caddyfile, DANS le bloc cabinet.mwj-lawyers.com { }
+# À ajouter dans ton Caddyfile, DANS le bloc avocat.d-technology.tn { }
 
 handle /maktaba-qanouniya* {
     uri strip_prefix /maktaba-qanouniya

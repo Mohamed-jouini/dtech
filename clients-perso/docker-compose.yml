@@ -9,7 +9,7 @@ services:
       - clients-perso-data:/data
     environment:
       - DB_PATH=/data/clients_perso.db
-      - NEXTCLOUD_URL=http://cabinet.mwj-lawyers.com
+      - NEXTCLOUD_URL=https://avocat.d-technology.tn
       - BASE_PATH=/clients-perso
       - FICHE_URL=/fiche-client
       - PORT=5009

@@ -14,7 +14,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'tasks-mwj-2026')
 DB_PATH       = os.environ.get('DB_PATH', '/data/tasks.db')
 BASE_PATH     = os.environ.get('BASE_PATH', '')
-NEXTCLOUD_URL = os.environ.get('NEXTCLOUD_URL', 'http://cabinet.mwj-lawyers.com')
+NEXTCLOUD_URL = os.environ.get('NEXTCLOUD_URL', 'https://avocat.d-technology.tn')
 NC_ADMIN_USER = os.environ.get('NC_ADMIN_USER', 'admin')  # Admin principal toujours autorisé
 # Administrateurs par défaut (voient toutes les tâches) ; surchargeable via la variable DEFAULT_ADMINS (séparés par des virgules)
 DEFAULT_ADMINS = [u.strip() for u in os.environ.get('DEFAULT_ADMINS', 'wassef.jlaiel,aziza.kileni').split(',') if u.strip()]
@@ -78,7 +78,7 @@ def send_notif_email(to_uids, tache_titre, cree_par, deadline='', description=''
   {'<tr><td style="padding:8px;font-weight:bold;color:#4a5568">الموعد:</td><td style="padding:8px">' + deadline + '</td></tr>' if deadline else ''}
   <tr><td style="padding:8px;font-weight:bold;color:#4a5568">أُنشئت بواسطة:</td><td style="padding:8px">{cree_par}</td></tr>
 </table>
-<p style="margin-top:20px"><a href="http://cabinet.mwj-lawyers.com/mes-taches/" style="background:#2E75B6;color:white;padding:10px 20px;border-radius:6px;text-decoration:none">فتح تطبيق المهام</a></p>
+<p style="margin-top:20px"><a href="https://avocat.d-technology.tn/mes-taches/" style="background:#2E75B6;color:white;padding:10px 20px;border-radius:6px;text-decoration:none">فتح تطبيق المهام</a></p>
 </div>"""
         msg.attach(MIMEText(body, 'html', 'utf-8'))
         import ssl

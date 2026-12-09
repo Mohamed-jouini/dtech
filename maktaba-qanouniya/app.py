@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 المكتبة القانونية — Flask + SQLite + OCR Tesseract
-cabinet.mwj-lawyers.com — port 5006
+avocat.d-technology.tn — port 5006
 """
 # ─── AUDIT LOGGING ───────────────────────────────────────────────
 import os as _os
@@ -22,7 +22,7 @@ app.secret_key = os.environ.get('SECRET_KEY', 'maktaba-secret-2024')
 DB_PATH      = os.environ.get('DB_PATH', '/data/maktaba.db')
 UPLOAD_DIR   = os.environ.get('UPLOAD_DIR', '/data/uploads')
 BASE_PATH    = os.environ.get('BASE_PATH', '')
-NEXTCLOUD_URL= os.environ.get('NEXTCLOUD_URL', 'http://cabinet.mwj-lawyers.com')
+NEXTCLOUD_URL= os.environ.get('NEXTCLOUD_URL', 'https://avocat.d-technology.tn')
 OCR_LANG     = os.environ.get('OCR_LANG', 'ara')
 
 ALLOWED_EXT  = {'pdf', 'png', 'jpg', 'jpeg', 'tiff', 'tif', 'bmp'}

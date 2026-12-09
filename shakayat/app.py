@@ -13,7 +13,7 @@ app.secret_key = os.environ.get('SECRET_KEY', 'shakayat-2026')
 DB_PATH      = os.environ.get('DB_PATH', '/data/shakayat.db')
 UPLOAD_FOLDER= os.environ.get('UPLOAD_FOLDER', '/data/uploads')
 BASE_PATH    = os.environ.get('BASE_PATH', '')
-NC_URL       = os.environ.get('NEXTCLOUD_URL', 'http://cabinet.mwj-lawyers.com')
+NC_URL       = os.environ.get('NEXTCLOUD_URL', 'https://avocat.d-technology.tn')
 
 ALLOWED_EXT = {'pdf','doc','docx','jpg','jpeg','png','xls','xlsx','zip','rar'}
 

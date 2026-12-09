@@ -11,7 +11,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'clients-perso-2026')
 DB_PATH   = os.environ.get('DB_PATH', '/data/clients_perso.db')
 BASE_PATH = os.environ.get('BASE_PATH', '')
-NC_URL    = os.environ.get('NEXTCLOUD_URL', 'http://cabinet.mwj-lawyers.com')
+NC_URL    = os.environ.get('NEXTCLOUD_URL', 'https://avocat.d-technology.tn')
 FICHE_URL = os.environ.get('FICHE_URL', '/fiche-client')
 
 def get_db():

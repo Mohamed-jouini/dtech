@@ -13,7 +13,7 @@ services:
       - DB_PATH=/data/taches.db
       - HUISSIERS_DB_PATH=/huissiers-data/huissiers.db
       - CLIENTS_DB_PATH=/clients-data/clients.db
-      - NEXTCLOUD_URL=http://cabinet.mwj-lawyers.com
+      - NEXTCLOUD_URL=https://avocat.d-technology.tn
       - BASE_PATH=/taches-huissiers
       - PORT=5003
     networks:

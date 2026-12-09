@@ -9,7 +9,7 @@ services:
       - archive-data:/data
     environment:
       - DB_PATH=/data/archive.db
-      - NEXTCLOUD_URL=http://cabinet.mwj-lawyers.com
+      - NEXTCLOUD_URL=https://avocat.d-technology.tn
       - BASE_PATH=/archive
       - AUDIT_URL=http://audit-app:5010/api/log
       - PORT=5004

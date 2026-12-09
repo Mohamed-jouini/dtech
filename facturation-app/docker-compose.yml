@@ -9,7 +9,7 @@ services:
       - facturation-data:/data
     environment:
       - DB_PATH=/data/facturation.db
-      - NEXTCLOUD_URL=http://cabinet.mwj-lawyers.com
+      - NEXTCLOUD_URL=https://avocat.d-technology.tn
       - BASE_PATH=/facturation
       - PORT=5007
     networks:

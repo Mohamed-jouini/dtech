@@ -1,4 +1,4 @@
-# ── À ajouter dans ton Caddyfile, DANS le bloc cabinet.mwj-lawyers.com { } ──
+# ── À ajouter dans ton Caddyfile, DANS le bloc avocat.d-technology.tn { } ──
 # Même format que tes apps taches-huissiers et archive
 
 handle /tawer-qadaya* {
@@ -12,7 +12,7 @@ handle /tawer-qadaya* {
 # ─────────────────────────────────────────────────────────────────────────────
 # Exemple de Caddyfile complet avec toutes tes apps :
 #
-# cabinet.mwj-lawyers.com {
+# avocat.d-technology.tn {
 #     handle /fiche-client* {
 #         uri strip_prefix /fiche-client
 #         reverse_proxy localhost:5000 { ... }

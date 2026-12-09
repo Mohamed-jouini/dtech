@@ -65,7 +65,7 @@ app.secret_key = os.environ.get('SECRET_KEY', 'facturation-secret-2026')
 
 DB_PATH      = os.environ.get('DB_PATH', '/data/facturation.db')
 BASE_PATH    = os.environ.get('BASE_PATH', '')
-NEXTCLOUD_URL= os.environ.get('NEXTCLOUD_URL', 'http://cabinet.mwj-lawyers.com')
+NEXTCLOUD_URL= os.environ.get('NEXTCLOUD_URL', 'https://avocat.d-technology.tn')
 
 
 @app.template_filter('date_fr')

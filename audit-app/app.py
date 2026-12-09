@@ -2,7 +2,7 @@
 """
 سجل التعديلات — Audit Log Centralisé
 Reçoit les logs de toutes les apps et les affiche
-Port 5010 — cabinet.mwj-lawyers.com/audit
+Port 5010 — avocat.d-technology.tn/audit
 """
 from flask import Flask, request, jsonify, render_template
 import sqlite3, os, json
@@ -13,7 +13,7 @@ app.secret_key = os.environ.get('SECRET_KEY', 'audit-secret-2024')
 
 DB_PATH      = os.environ.get('DB_PATH', '/data/audit.db')
 BASE_PATH    = os.environ.get('BASE_PATH', '')
-NEXTCLOUD_URL= os.environ.get('NEXTCLOUD_URL', 'http://cabinet.mwj-lawyers.com')
+NEXTCLOUD_URL= os.environ.get('NEXTCLOUD_URL', 'https://avocat.d-technology.tn')
 
 APPS = {
     'fiche-client':     {'label': 'ملف المنوب',       'icon': '👤'},
