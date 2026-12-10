@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>cabinettheme</id>
+    <name>Avocat Theme</name>
+    <summary>Habillage du dashboard et de la page de connexion</summary>
+    <description><![CDATA[Theme interne D Technology.]]></description>
+    <version>2.3.0</version>
+    <licence>agpl</licence>
+    <author>D Technology</author>
+    <namespace>CabinetTheme</namespace>
+    <category>customization</category>
+    <dependencies>
+        <nextcloud min-version="30" max-version="34"/>
+    </dependencies>
+</info>

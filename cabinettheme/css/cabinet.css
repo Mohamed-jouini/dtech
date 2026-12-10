@@ -1,0 +1,469 @@
+/* ------------------------------------------------------------------
+   Theme Avocat - habillage Nextcloud (30 a 34) — v2.3
+   Fichier : custom_apps/cabinettheme/css/cabinet.css
+   Verre chaud : fond greige, panneaux blancs imbriques, accent bleu
+   ------------------------------------------------------------------ */
+
+/* Police arabe locale (facultatif) :
+   deposer Amiri-Regular.woff2 et Amiri-Bold.woff2 dans
+   custom_apps/cabinettheme/fonts/ puis decommenter.
+   Google Fonts en ligne est bloque par la CSP de Nextcloud.
+
+@font-face{font-family:"Amiri";src:url("../fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url("../fonts/Amiri-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+*/
+
+body{
+  --avocat-panel:rgba(255,255,255,.38);
+  --avocat-card:rgba(255,255,255,.62);
+  --avocat-card-2:rgba(255,255,255,.82);
+  --avocat-brd:rgba(255,255,255,.80);
+  --avocat-brd-2:rgba(255,255,255,.95);
+  --avocat-line:rgba(120,112,102,.18);
+  --avocat-ink:#2B2A28;
+  --avocat-ink-2:#5C5852;
+  --avocat-ink-3:#8C867E;
+  --avocat-accent:#3E7FD1;
+  --avocat-accent-d:#2C65AE;
+  --avocat-sand:#A8906A;
+  --avocat-slate:#6E7B8A;
+  --avocat-crit:#C25B4A;
+  --avocat-shadow:0 6px 24px rgba(72,64,54,.10);
+  --avocat-shadow-h:0 14px 36px rgba(72,64,54,.18);
+  --avocat-shadow-big:0 20px 60px rgba(72,64,54,.16);
+  --avocat-ui:"Noto Sans Arabic","Tajawal","Segoe UI",system-ui,sans-serif;
+  --avocat-display:"Amiri","Noto Naskh Arabic",Georgia,serif;
+}
+
+/* ============ 1. Fond du dashboard ============ */
+#app-dashboard,.app-dashboard{
+  background-size:cover!important;
+  background-position:center!important;
+  background-attachment:fixed!important;
+  background-color:#D6D0C7!important;
+  position:relative;
+  min-height:100%;
+}
+#app-dashboard::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(155deg,
+    rgba(232,228,221,.90) 0%,
+    rgba(214,208,199,.84) 50%,
+    rgba(226,221,213,.90) 100%);
+}
+#app-dashboard > *{position:relative;z-index:1}
+
+/* ============ 2. Titre ============ */
+#app-dashboard h2,.dashboard__title{
+  font-family:var(--avocat-display)!important;
+  font-size:clamp(26px,3.4vw,38px)!important;
+  font-weight:700!important;
+  color:var(--avocat-ink)!important;
+  text-shadow:none!important;
+  margin-bottom:2px!important;
+}
+.avocat-subtitle{
+  text-align:center;font-family:var(--avocat-ui);font-size:11px;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--avocat-ink-3);
+  direction:ltr;margin:0 0 8px;
+}
+.avocat-rule{
+  width:60px;height:3px;margin:0 auto 22px;border-radius:2px;
+  background:linear-gradient(90deg,var(--avocat-accent),#8FB6EE,var(--avocat-sand));
+}
+
+/* ============ 3. Accueil, chiffres cles, tuiles (v2.3) ============ */
+.avocat-wrap{max-width:1320px;margin:0 auto 32px;padding:0 20px;font-family:var(--avocat-ui)}
+
+/* --- 3a. bandeau d'accueil --- */
+.avocat-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;padding:0 4px;direction:rtl;
+}
+.avocat-hero__hello{font-size:20px;font-weight:800;color:var(--avocat-ink);line-height:1.3}
+.avocat-hero__date{font-size:13px;color:var(--avocat-ink-3);margin-top:2px;font-weight:600}
+.avocat-live{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.72);border:1px solid var(--avocat-brd-2);
+  font-size:12px;font-weight:600;color:var(--avocat-ink-2);box-shadow:var(--avocat-shadow);direction:rtl;
+}
+.avocat-live__dot{width:8px;height:8px;border-radius:50%;background:#A39D94;flex:none}
+.avocat-live--on .avocat-live__dot{background:#34B457;box-shadow:0 0 0 3px rgba(52,180,87,.2);animation:avocat-battement 2.4s ease-in-out infinite}
+@keyframes avocat-battement{0%,100%{box-shadow:0 0 0 3px rgba(52,180,87,.2)}50%{box-shadow:0 0 0 6px rgba(52,180,87,.06)}}
+
+/* --- 3b. chiffres cles --- */
+.avocat-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px;direction:rtl}
+.avocat-kpi{
+  --c:var(--avocat-accent);
+  position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:15px 16px;overflow:hidden;
+  border-radius:18px;background:rgba(255,255,255,.90);border:1px solid var(--avocat-brd-2);
+  box-shadow:var(--avocat-shadow);color:var(--avocat-ink)!important;text-decoration:none!important;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.avocat-kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--c);opacity:.9}
+.avocat-kpi:hover,.avocat-kpi:focus-visible{transform:translateY(-2px);box-shadow:var(--avocat-shadow-h)}
+.avocat-kpi:focus-visible{outline:2px solid var(--avocat-accent);outline-offset:3px}
+.avocat-kpi__ic{
+  width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;color:var(--c);
+  background:color-mix(in srgb,var(--c) 13%,#fff);
+}
+.avocat-kpi__b{min-width:0;display:block}
+.avocat-kpi__n{display:block;font-size:27px;font-weight:800;line-height:1.05;color:var(--c);font-variant-numeric:tabular-nums;transition:transform .25s ease}
+.avocat-kpi__l{display:block;font-size:12.5px;font-weight:600;color:var(--avocat-ink-2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avocat-kpi--zero .avocat-kpi__n{color:var(--avocat-ink-3)}
+.avocat-kpi--zero::after{opacity:.35}
+.avocat-kpi--alerte{border-color:color-mix(in srgb,var(--c) 45%,#fff);background:linear-gradient(135deg,#fff 55%,color-mix(in srgb,var(--c) 9%,#fff))}
+
+/* --- 3c. panneau des applications --- */
+.avocat-apps{
+  padding:20px;
+  direction:rtl;
+  background:var(--avocat-panel);
+  border:1px solid var(--avocat-brd);
+  border-radius:26px;
+  backdrop-filter:blur(26px) saturate(150%);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:var(--avocat-shadow-big);
+}
+.avocat-search{
+  display:flex;align-items:center;gap:10px;margin-bottom:18px;padding:0 16px;height:46px;
+  border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--avocat-brd-2);
+  box-shadow:var(--avocat-shadow);cursor:text;
+}
+.avocat-search:focus-within{border-color:var(--avocat-accent);box-shadow:0 0 0 3px rgba(62,127,209,.18)}
+.avocat-search__ic{display:grid;place-items:center;color:var(--avocat-ink-3);flex:none}
+.avocat-search input,
+#app-dashboard .avocat-search input{
+  flex:1;min-width:0;height:100%;margin:0!important;padding:0!important;border:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;font-family:var(--avocat-ui);font-size:14.5px;color:var(--avocat-ink);
+}
+.avocat-vide{text-align:center;padding:26px 10px;color:var(--avocat-ink-3);font-size:14px}
+
+.avocat-sec{--ton:var(--avocat-accent-d)}
+.avocat-sec--sable{--ton:#9A7A45}
+.avocat-sec--ardoise{--ton:var(--avocat-slate)}
+.avocat-sec + .avocat-sec{margin-top:22px}
+.avocat-sec__head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.avocat-sec__head::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ton);flex:none}
+.avocat-sec__head h3{
+  margin:0;font-family:var(--avocat-ui);font-size:13.5px;font-weight:800;
+  color:var(--avocat-ink-2);white-space:nowrap;
+}
+.avocat-sec__n{
+  font-size:11px;font-weight:800;color:var(--ton);padding:1px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--ton) 12%,#fff);
+}
+.avocat-sec__head::after{content:"";flex:1;height:1px;background:var(--avocat-line)}
+
+.avocat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.avocat-tile{
+  position:relative;display:flex;align-items:center;gap:13px;min-width:0;padding:14px 15px;
+  border-radius:18px;
+  background:rgba(255,255,255,.88);
+  border:1px solid var(--avocat-brd-2);
+  box-shadow:var(--avocat-shadow);
+  color:var(--avocat-ink)!important;text-decoration:none!important;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+}
+.avocat-tile:hover,.avocat-tile:focus-visible{
+  transform:translateY(-2px);
+  background:#fff;
+  border-color:color-mix(in srgb,var(--ton) 40%,#fff);
+  box-shadow:var(--avocat-shadow-h);
+}
+.avocat-tile:focus-visible{outline:2px solid var(--avocat-accent);outline-offset:3px}
+.avocat-tile__ic{
+  width:44px;height:44px;flex:none;display:grid;place-items:center;
+  border-radius:14px;color:var(--ton);
+  background:color-mix(in srgb,var(--ton) 12%,#fff);
+  transition:background .18s ease,color .18s ease;
+}
+.avocat-tile:hover .avocat-tile__ic{background:var(--ton);color:#fff}
+.avocat-tile__b{min-width:0;flex:1}
+.avocat-tile__t{
+  display:block;font-family:var(--avocat-ui);font-size:15px;
+  font-weight:700;line-height:1.35;color:var(--avocat-ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.avocat-tile__s{
+  display:block;font-family:var(--avocat-ui);font-size:12px;color:var(--avocat-ink-3);
+  margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.avocat-tile__go{flex:none;display:grid;place-items:center;color:var(--avocat-ink-3);opacity:0;transform:translateX(4px);transition:opacity .18s ease,transform .18s ease}
+.avocat-tile:hover .avocat-tile__go,.avocat-tile:focus-visible .avocat-tile__go{opacity:1;transform:none;color:var(--ton)}
+.avocat-pill{
+  flex:none;min-width:26px;text-align:center;font-size:12px;font-weight:800;
+  font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;
+  background:rgba(62,127,209,.14);border:1px solid rgba(62,127,209,.35);
+  color:var(--avocat-accent-d);transition:transform .25s ease;
+}
+.avocat-pill--warn{color:#8A6A2E;border-color:rgba(168,144,106,.45);background:rgba(168,144,106,.16)}
+.avocat-pill--crit{color:#fff;border-color:var(--avocat-crit);background:var(--avocat-crit)}
+.avocat-pulse{transform:scale(1.25)}
+
+/* ============ 4. Widgets du dashboard ============ */
+#app-dashboard .panel,
+#app-dashboard .dashboard-panel,
+.dashboard__panels .panel{
+  background:var(--avocat-card)!important;
+  border:1px solid var(--avocat-brd-2)!important;
+  border-radius:22px!important;
+  backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:var(--avocat-shadow)!important;
+  overflow:hidden;
+}
+#app-dashboard .panel--header,
+#app-dashboard .panel h2,
+#app-dashboard .panel h3{
+  font-family:var(--avocat-ui)!important;font-size:14px!important;
+  font-weight:600!important;color:var(--avocat-ink)!important;
+  border-bottom:1px solid var(--avocat-line);
+}
+#app-dashboard .panel a{color:var(--avocat-ink)!important}
+#app-dashboard .panel a:hover{background:rgba(255,255,255,.6)}
+#app-dashboard .panel .empty-content,
+#app-dashboard .panel .empty-content *{color:var(--avocat-ink-3)!important}
+
+#app-dashboard .edit-panels,
+#app-dashboard button.button-vue--vue-secondary{
+  background:var(--avocat-card-2)!important;
+  border:1px solid var(--avocat-brd-2)!important;
+  color:var(--avocat-ink-2)!important;
+  border-radius:999px!important;
+  padding:8px 18px!important;
+  backdrop-filter:blur(12px);
+  box-shadow:var(--avocat-shadow)!important;
+  font-family:var(--avocat-ui)!important;
+}
+#app-dashboard .edit-panels:hover,
+#app-dashboard button.button-vue--vue-secondary:hover{
+  background:#fff!important;color:var(--avocat-accent-d)!important;
+}
+
+/* ============ 5. Page de connexion ============ */
+body#body-login,
+#body-login{
+  background-image:none!important;
+  background:linear-gradient(150deg,#EDEAE4 0%,#DCD6CC 48%,#E6E2DB 100%)!important;
+  position:relative;
+}
+#body-login::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(46vw 42vw at 16% 12%, rgba(62,127,209,.10), transparent 66%),
+    radial-gradient(42vw 40vw at 84% 84%, rgba(168,144,106,.14), transparent 64%);
+}
+#body-login .wrapper,
+#body-login main,
+#body-login #content{position:relative;z-index:1}
+
+#body-login .guest-box,
+#body-login .login-box,
+#body-login form.login-form{
+  background:rgba(255,255,255,.72)!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:26px!important;
+  backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:0 20px 56px rgba(72,64,54,.18)!important;
+  padding:30px 28px!important;
+}
+#body-login input[type="text"],
+#body-login input[type="password"],
+#body-login input[type="email"]{
+  border:1px solid rgba(120,112,102,.26)!important;
+  border-radius:14px!important;
+  background:rgba(255,255,255,.9)!important;
+  color:var(--avocat-ink)!important;
+  font-family:var(--avocat-ui)!important;
+}
+#body-login input:focus{
+  border-color:var(--avocat-accent)!important;
+  box-shadow:0 0 0 3px rgba(62,127,209,.20)!important;
+}
+#body-login button[type="submit"],
+#body-login input[type="submit"],
+#body-login #submit-wrapper .button-vue--vue-primary{
+  background:var(--avocat-accent)!important;
+  border-color:var(--avocat-accent)!important;
+  color:#fff!important;
+  border-radius:999px!important;
+  font-family:var(--avocat-ui)!important;
+  font-weight:600!important;
+}
+#body-login button[type="submit"]:hover,
+#body-login #submit-wrapper .button-vue--vue-primary:hover{
+  background:var(--avocat-accent-d)!important;
+}
+#body-login h1,#body-login h2{
+  font-family:var(--avocat-display)!important;color:var(--avocat-ink)!important;
+}
+#body-login a{color:var(--avocat-accent-d)!important}
+#body-login p.info,
+#body-login footer,
+#body-login footer *{color:var(--avocat-ink-2)!important}
+
+/* Page de connexion : l'en-tete ne porte que le logo, pas de bandeau */
+#body-login #header,
+#body-login .header{
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border-bottom:none!important;
+  box-shadow:none!important;
+}
+#body-login #header .logo,
+#body-login .logo{
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+
+/* ============ 6. Habillage global de Nextcloud ============ */
+/* Redefinition des variables du coeur : toutes les apps les consomment,
+   donc Fichiers, Mail, Agenda et les reglages suivent sans regle dediee. */
+body{
+  --color-main-background:#EFECE6;
+  --color-main-background-rgb:239,236,230;
+  --color-main-background-translucent:rgba(239,236,230,.88);
+  --color-main-background-blur:rgba(239,236,230,.72);
+  --color-background-hover:#E6E2DA;
+  --color-background-dark:#E0DBD2;
+  --color-background-darker:#D4CEC4;
+  --color-main-text:#2B2A28;
+  --color-text-maxcontrast:#6E6A63;
+  --color-text-light:#2B2A28;
+  --color-border:rgba(120,112,102,.18);
+  --color-border-dark:rgba(120,112,102,.30);
+  --color-placeholder-light:#DED9D1;
+  --color-placeholder-dark:#C9C2B8;
+
+  --color-primary:#3E7FD1;
+  --color-primary-element:#3E7FD1;
+  --color-primary-element-hover:#2C65AE;
+  --color-primary-element-text:#FFFFFF;
+  --color-primary-element-light:rgba(62,127,209,.14);
+  --color-primary-element-light-hover:rgba(62,127,209,.22);
+
+  --border-radius-large:18px;
+  --border-radius-element:12px;
+}
+
+/* Fond general fixe derriere toutes les pages */
+#content-vue,#content,.content{
+  background:linear-gradient(155deg,#EFECE6 0%,#DFDAD1 52%,#E9E5DE 100%)!important;
+  background-attachment:fixed!important;
+}
+
+/* Barre superieure en verre */
+#header{
+  background:rgba(239,236,230,.82)!important;
+  backdrop-filter:blur(18px) saturate(150%);
+  border-bottom:1px solid rgba(120,112,102,.16);
+  box-shadow:none!important;
+}
+#header,#header *{color:var(--color-main-text)!important}
+#header .app-menu-entry img,
+#header .header-end img{filter:none!important}
+.app-menu-entry{border-radius:12px}
+.app-menu-entry:hover{background:rgba(255,255,255,.65)}
+
+/* Colonne de navigation des apps */
+#app-navigation{
+  background:rgba(255,255,255,.55)!important;
+  backdrop-filter:blur(16px);
+  border-inline-end:1px solid rgba(255,255,255,.75)!important;
+}
+#app-navigation .app-navigation-entry{border-radius:12px}
+#app-navigation .app-navigation-entry:hover{background:rgba(255,255,255,.75)}
+
+/* Zone de contenu et panneau lateral */
+#app-content,#app-content-vue{background:transparent!important}
+#app-sidebar,#app-sidebar-vue{
+  background:rgba(255,255,255,.62)!important;
+  backdrop-filter:blur(18px);
+  border-inline-start:1px solid rgba(255,255,255,.8)!important;
+}
+
+/* Listes et tableaux */
+.files-list__row:hover,
+.list-item:hover,
+tr:hover > td{background:rgba(255,255,255,.6)!important}
+
+/* Fenetres modales */
+.modal-container,.dialog__modal{
+  background:rgba(255,255,255,.88)!important;
+  backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:22px!important;
+  box-shadow:0 24px 64px rgba(72,64,54,.22)!important;
+}
+
+/* ============ 7. Tablette, telephone et confort ============ */
+@media (max-width:1100px){
+  .avocat-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .avocat-wrap{padding:0 10px}
+  .avocat-hero{margin-bottom:10px}
+  .avocat-hero__hello{font-size:17px}
+  .avocat-live{padding:5px 11px;font-size:11.5px}
+  /* chiffres cles : une rangee qui defile au doigt */
+  .avocat-kpis{display:flex;overflow-x:auto;gap:8px;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .avocat-kpis::-webkit-scrollbar{display:none}
+  .avocat-kpi{flex:0 0 auto;min-width:138px;padding:11px 12px;gap:10px;border-radius:16px}
+  .avocat-kpi__ic{width:36px;height:36px;border-radius:11px}
+  .avocat-kpi__n{font-size:22px}
+  .avocat-kpi__l{font-size:11.5px}
+  .avocat-apps{padding:14px;border-radius:22px}
+  .avocat-search{height:44px;margin-bottom:14px}
+  .avocat-search input,#app-dashboard .avocat-search input{font-size:16px}   /* pas de zoom automatique sur iOS */
+  .avocat-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .avocat-tile{padding:12px 13px;border-radius:16px}
+  .avocat-tile__ic{width:40px;height:40px;border-radius:12px}
+  .avocat-tile__go{opacity:1;transform:none}
+  .avocat-rule{margin-bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .avocat-tile,.avocat-kpi,.avocat-pill,.avocat-kpi__n,.avocat-tile__go{transition:none}
+  .avocat-live--on .avocat-live__dot{animation:none}
+}
+
+/* ============ 8. Mobile : menu lateral opaque ============ */
+/* Sous 1024 px, Nextcloud affiche la colonne de navigation PAR-DESSUS le
+   contenu. Avec le fond en verre (55 % blanc), le texte du contenu se voyait
+   a travers : on la rend opaque sur mobile et tablette uniquement. */
+@media (max-width:1024px){
+  #app-navigation,#app-navigation-vue,.app-navigation{
+    background:#F4F1EC!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    box-shadow:0 0 40px rgba(60,50,40,.28)!important;
+  }
+  #content-vue,#content,.content{background-attachment:scroll!important}
+}
+
+/* ============ 9. Mobile : menu lateral opaque (variables) ============ */
+@media (max-width:1024px){
+  body{
+    --color-main-background-blur:#F4F1EC;
+    --color-main-background-translucent:#F4F1EC;
+  }
+  .app-navigation,.app-navigation__content,#app-navigation,#app-navigation-vue,
+  .app-navigation .app-navigation__content,nav.app-navigation{
+    background:#F4F1EC!important;
+    background-color:#F4F1EC!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    opacity:1!important;
+  }
+}
+
+/* ============ 10. Mobile : pages a menu classique (Parametres) ============ */
+/* Sur ces pages, Nextcloud range le menu ferme SOUS le contenu et compte sur
+   le fond opaque du contenu pour le cacher. Le theme rendait ce fond
+   transparent : le menu apparaissait a travers. On remet un fond opaque. */
+@media (max-width:1023.98px){
+  #app-navigation:not(.vue) + #app-content,
+  #app-navigation:not(.vue) ~ #app-content{
+    background:linear-gradient(155deg,#EFECE6 0%,#DFDAD1 52%,#E9E5DE 100%)!important;
+  }
+}
