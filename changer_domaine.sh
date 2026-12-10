@@ -123,11 +123,31 @@ GREP_OPTS=(-rIlE)
 for d in "${EXCLURE_DIRS[@]}"; do GREP_OPTS+=(--exclude-dir="$d"); done
 for f in "${EXCLURE_FICHIERS[@]}"; do GREP_OPTS+=(--exclude="$f"); done
 
+# Nextcloud (conteneur Docker) et dossier de sa pile docker compose.
+# L'image Nextcloud lit OVERWRITEHOST, OVERWRITECLIURL, NEXTCLOUD_TRUSTED_DOMAINS… dans
+# son docker-compose.yml / .env : ces variables PRIMENT sur les réglages faits par occ.
+# Si l'ancien domaine y reste, Nextcloud continue de rediriger vers l'ancienne adresse.
+NC_CONTENEUR=""; NC_DIR=""
+if command -v docker >/dev/null 2>&1; then
+  NC_CONTENEUR=$(docker ps --format '{{.Names}} {{.Image}}' 2>/dev/null \
+    | awk 'tolower($2) ~ /nextcloud/ && tolower($1) !~ /(cron|db|redis|proxy|notify|push)/ {print $1; exit}')
+  [ -n "$NC_CONTENEUR" ] && NC_DIR=$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}' "$NC_CONTENEUR" 2>/dev/null)
+fi
+NC_DIR="${NC_DIR_FORCE:-$NC_DIR}"
+
 FICHIERS=()
 for dossier in $DOSSIERS; do
   [ -e "$dossier" ] || { alerte "Dossier absent, ignoré : $dossier"; continue; }
   while IFS= read -r f; do FICHIERS+=("$f"); done < <(grep "${GREP_OPTS[@]}" -- "$MOTIF" "$dossier" 2>/dev/null)
 done
+NC_FICHIERS=()
+if [ -n "$NC_DIR" ] && [ -d "$NC_DIR" ]; then
+  for f in "$NC_DIR"/docker-compose*.yml "$NC_DIR"/docker-compose*.yaml "$NC_DIR"/compose*.yml "$NC_DIR"/compose*.yaml "$NC_DIR"/.env "$NC_DIR"/*.env; do
+    [ -f "$f" ] || continue
+    case " ${FICHIERS[*]} " in *" $f "*) continue ;; esac
+    if grep -qE -- "$MOTIF" "$f" 2>/dev/null; then FICHIERS+=("$f"); NC_FICHIERS+=("$f"); fi
+  done
+fi
 
 CRON_A_CHANGER=0
 if command -v crontab >/dev/null 2>&1 && crontab -l 2>/dev/null | grep -qE -- "$MOTIF"; then CRON_A_CHANGER=1; fi
@@ -143,13 +163,8 @@ else
   [ $CRON_A_CHANGER -eq 1 ] && echo "     ↳ crontab de $(whoami)"
 fi
 
-# Nextcloud (conteneur Docker)
-NC_CONTENEUR=""
-if command -v docker >/dev/null 2>&1; then
-  NC_CONTENEUR=$(docker ps --format '{{.Names}} {{.Image}}' 2>/dev/null \
-    | awk 'tolower($2) ~ /nextcloud/ && tolower($1) !~ /(cron|db|redis|proxy|notify|push)/ {print $1; exit}')
-fi
-[ -n "$NC_CONTENEUR" ] && info "Conteneur Nextcloud détecté : ${NC_CONTENEUR} (domaines de confiance et adresse principale seront mis à jour)"
+[ -n "$NC_CONTENEUR" ] && info "Conteneur Nextcloud détecté : ${NC_CONTENEUR}${NC_DIR:+ (pile : $NC_DIR)} — domaines de confiance et adresse principale seront mis à jour"
+[ ${#NC_FICHIERS[@]} -gt 0 ] && alerte "La configuration de la pile Nextcloud contient l'ancienne valeur : elle sera corrigée, puis Nextcloud devra être recréé."
 
 if [ "$SIMULATION" = "1" ]; then echo; ok "SIMULATION : rien n'a été modifié."; exit 0; fi
 if [ ${#FICHIERS[@]} -eq 0 ] && [ $CRON_A_CHANGER -eq 0 ] && [ -z "$NC_CONTENEUR" ]; then exit 0; fi
@@ -278,6 +293,18 @@ if command -v caddy >/dev/null 2>&1 && [ -f "$CADDYFILE" ]; then
     if oui "$rep"; then
       caddy_accepter_http && sleep 2 && { boucle_detectee && alerte "La boucle persiste : vérifiez le proxy frontal." || ok "Plus de boucle de redirections."; }
     fi
+  fi
+fi
+
+# ---------- 6 bis. Pile Nextcloud : ses variables d'environnement ont changé ----------
+if [ ${#NC_FICHIERS[@]} -gt 0 ] && command -v docker >/dev/null 2>&1; then
+  echo
+  info "La configuration de Nextcloud a changé : ${NC_FICHIERS[*]}"
+  read -r -p "Recréer les conteneurs Nextcloud maintenant (coupure d'environ une minute) ? (oui/non) : " rep
+  if oui "$rep"; then
+    (cd "$NC_DIR" && docker compose up -d) && ok "Nextcloud recréé avec le nouveau domaine" || erreur "Nextcloud : échec de la recréation (cd $NC_DIR && docker compose up -d)"
+  else
+    alerte "Tant que Nextcloud n'est pas recréé, il peut rediriger vers l'ancienne adresse :  cd $NC_DIR && docker compose up -d"
   fi
 fi
 
